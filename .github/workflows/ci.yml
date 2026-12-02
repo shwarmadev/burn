@@ -1,0 +1,42 @@
+# Runs the engine and web JS checks on every PR and push to main. Swift needs macOS and
+# the verification lock on the Macs, so it stays out of here.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # parity is skipped: it needs the private Factory checkout and a live snapshot (parity/run.sh).
+      - name: engine
+        working-directory: engine
+        run: npm ci && npm run typecheck && npx vitest run --project factory --project shimmed --project burn && node build.mjs
+      - name: web
+        working-directory: web
+        run: npm ci && npm run typecheck && npm test && npm run build && shasum -a 256 dist/index.html
+  # Generic identity scan (emails, IPs, home paths, reverse-DNS ids, UUIDs). Fails on any
+  # finding not in Private/scan-baseline.txt, even if others were fixed. Prints fingerprints only.
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Self-check: a planted email in a plain export dir must fail --strict with exit 1
+      # and the expected fingerprint, so a broken scanner (read error, empty file list)
+      # cannot pass by finding nothing or by erroring.
+      - name: scan canary
+        run: |
+          d="$(mktemp -d)"; printf 'contact: canary@%s\n' leak-test.invalid > "$d/canary.txt"  # built at runtime so this file holds no address
+          rc=0; out="$(scripts/public-scan.sh --strict --root "$d" 2>&1)" || rc=$?
+          printf '%s\n' "$out"
+          [ "$rc" -eq 1 ] || { echo "canary: expected exit 1, got $rc" >&2; exit 1; }
+          printf '%s\n' "$out" | grep -q '^email canary\.txt ' || { echo "canary: fingerprint line missing" >&2; exit 1; }
+      - name: public scan
+        run: scripts/public-scan.sh

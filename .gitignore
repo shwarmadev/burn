@@ -1,0 +1,16 @@
+.build/
+build/
+.swiftpm/
+parity/out/
+*.db
+*.db-wal
+*.db-shm
+web/node_modules/
+web/dist/
+web/shots/out/
+engine/node_modules/
+engine/dist/
+Sources/BurnCore/EngineJS.swift
+web/.src/
+Sources/BurnProfile/Generated.swift
+.context/

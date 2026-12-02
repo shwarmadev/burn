@@ -1,0 +1,172 @@
+{
+ "source": "Synthetic: invented accounts, usage and spend in the shape of a live board on 18 Oct 2026 17:04 Sydney. Spend is in core stored US$ (US$3,300 = A$5,000 at 0.66, flat since 15 Oct 11:00 Sydney).",
+ "now": 1792303440000,
+ "accounts": [
+  {
+   "id": "claude-a",
+   "kind": "claude",
+   "label": "Claude A",
+   "plan": null,
+   "pct": 60,
+   "resetsAt": 1792706400000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": false,
+   "credits": []
+  },
+  {
+   "id": "claude-b",
+   "kind": "claude",
+   "label": "Claude B",
+   "plan": null,
+   "pct": 25,
+   "resetsAt": 1792738800000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": false,
+   "credits": []
+  },
+  {
+   "id": "claude-c",
+   "kind": "claude",
+   "label": "Claude C",
+   "plan": null,
+   "pct": 100,
+   "resetsAt": 1792386000000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": true,
+   "credits": []
+  },
+  {
+   "id": "claude-d",
+   "kind": "claude",
+   "label": "Claude D",
+   "plan": null,
+   "pct": 90,
+   "resetsAt": 1792576800000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": false,
+   "credits": []
+  },
+  {
+   "id": "claude-e",
+   "kind": "claude",
+   "label": "Claude E",
+   "plan": null,
+   "pct": 8,
+   "resetsAt": 1792782000000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": true,
+   "paid": false,
+   "credits": []
+  },
+  {
+   "id": "codex-a",
+   "kind": "codex",
+   "label": "Codex A",
+   "plan": "promax",
+   "pct": 4,
+   "resetsAt": 1792842420000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": false,
+   "credits": [
+    1793268360000,
+    1793985600000
+   ]
+  },
+  {
+   "id": "codex-b",
+   "kind": "codex",
+   "label": "Codex B",
+   "plan": "promax",
+   "pct": 0,
+   "resetsAt": 1792929540000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": false,
+   "paid": false,
+   "credits": [
+    1793321280000,
+    1794039660000
+   ]
+  },
+  {
+   "id": "codex-c",
+   "kind": "codex",
+   "label": "Codex C",
+   "plan": "promax",
+   "pct": 12,
+   "resetsAt": 1792867260000,
+   "updatedAt": 1792303140000,
+   "enrolled": true,
+   "active": true,
+   "paid": false,
+   "credits": [
+    1793295060000,
+    1794010800000
+   ]
+  }
+ ],
+ "extraOn": [
+  "claude-c"
+ ],
+ "spend": [
+  {
+   "account": "claude-c",
+   "at": 1790762400000,
+   "usedUsd": 1000,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1790787600000,
+   "usedUsd": 0,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1791255600000,
+   "usedUsd": 800,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1791669600000,
+   "usedUsd": 2000,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1792022400000,
+   "usedUsd": 3300,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1792292640000,
+   "usedUsd": 3300,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1792296240000,
+   "usedUsd": 3300,
+   "limitUsd": 5280
+  },
+  {
+   "account": "claude-c",
+   "at": 1792299840000,
+   "usedUsd": 3300,
+   "limitUsd": 5280
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+/* The usage chip and full page (pace/Chip.tsx, pace/Page.tsx, mock A). Token colours only (tokens.css); tints are
+   color-mix of a token. Nothing repaints continuously: the page fades in and out once (Framer Motion). */
+.usage{position:fixed;right:20px;bottom:20px;z-index:8;color:var(--t2);font:14px -apple-system,system-ui,sans-serif}
+.utoast{display:flex;align-items:center;gap:8px;background:var(--s2);color:var(--t2);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 12px 36px var(--input);padding:12px 18px;min-width:360px;font:inherit;cursor:pointer;white-space:nowrap}
+div.utoast{cursor:default}
+.utoast:hover,.utoast[aria-expanded=true]{border-color:var(--line-bold)}
+.uitem{display:flex;align-items:center;gap:8px}
+.usep{color:var(--line-bold);margin:0 10px}
+.uname{color:var(--t1);font-weight:600}
+.udollar{display:inline-block;background:var(--amber);color:var(--bg);border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-size:11px;font-weight:700;margin-left:4px;vertical-align:1px}
+.ubig{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--t1);line-height:1.15}
+.usm{font-size:14px;color:var(--t2)}
+.ustale{color:var(--t3)}
+.usage .good{color:var(--green)} .usage .under{color:var(--amber)} .usage .over{color:var(--orange)}
+.usage .shape{color:var(--t1)} .usage .shape.good{color:var(--green)} .usage .shape.under{color:var(--amber)} .usage .shape.over{color:var(--orange)}
+/* Chip 1: the ideal gets its own green box at the other numbers' size. */
+.uideal-box{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--green-line);background:color-mix(in srgb,var(--green) 8%,transparent);border-radius:8px;padding:1px 9px;margin-left:4px}
+.uideal-box .usm,.uideal-box .ubig{color:var(--green)}
+
+/* The full page: fixed over the board, one screen, no scrolling at 1456 x 900 or 390 x 844. Charts take what is left. */
+.upage-wrap{position:fixed;inset:0;z-index:30}
+.upage{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--t2);overflow:auto;font-variant-numeric:tabular-nums;text-align:left;white-space:normal}
+.upage b{color:var(--t1);font-weight:600}
+.umut{color:var(--t3)}
+.utop{flex:none;display:flex;align-items:center;gap:12px;height:52px;padding:0 20px;border-bottom:1px solid var(--line)}
+.utitle{font-size:17px}
+.utop .uhint{font-size:14px}
+.utop .uupd{margin-left:auto;font-size:13px}
+.uclose{background:var(--s2);border:1px solid var(--line-strong);color:var(--t1);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.uclose:hover{border-color:var(--line-bold)}
+.uclose kbd{font:11px ui-monospace,monospace;color:var(--t3);margin-left:4px}
+.uwrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 20px}
+.ucol{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.uch{flex:none;display:flex;align-items:baseline;gap:10px;height:24px;white-space:nowrap}
+.uch .uname{font-size:18px} .uch .udollar{align-self:center}
+.uch .umut{overflow:hidden;text-overflow:ellipsis}
+.ust{margin-left:auto;font-size:13px;color:var(--t3)}
+.ucard{flex:none;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ugrow{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.ubox{flex:1;min-height:40px;overflow:hidden}
+.ubox>svg{display:block}
+.uempty{margin:0;display:flex;align-items:center;font-size:13px;color:var(--t3)}
+.upage h4{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:600}
+.uchd{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:22px;margin-bottom:6px}
+
+.unums{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:8px;padding:10px 12px}
+.un{display:flex;flex-direction:column;gap:2px;min-width:0}
+.unl{font-size:12px;color:var(--t3)}
+.unv{font-size:28px;font-weight:600;line-height:1.05;color:var(--t1)}
+.unv.unot{font-size:15px;font-weight:500;color:var(--t3);line-height:1.9}
+.upage .unv.good{color:var(--green)} .upage .unv.under{color:var(--amber)} .upage .unv.over{color:var(--orange)}
+.upage .ust.good{color:var(--green)} .upage .ust.under{color:var(--amber)} .upage .ust.over{color:var(--orange)}
+.uid{background:color-mix(in srgb,var(--green) 8%,transparent);border:1px solid var(--green-line);border-radius:9px;padding:6px 10px;margin:-4px 0}
+.uid .unl,.uid .unv{color:var(--green)} .uid .unv{font-size:32px}
+.uunit{font-size:12px;color:var(--t3);font-weight:400;margin-left:3px}
+
+.umid{height:86px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.uxrow{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.uxrow b{font-size:15px}
+.uxbar{height:6px;background:var(--line-strong);border-radius:3px;overflow:hidden;margin:3px 0}
+.uxbar i{display:block;height:100%;background:var(--amber)}
+.ucl{margin:4px 0 0;font-size:13px;color:var(--t2);line-height:1.35}
+.unarrow{display:none}
+
+.utog{display:inline-flex;background:var(--bg);border:1px solid var(--line-strong);border-radius:7px;padding:2px;gap:2px}
+.utog button{background:none;border:0;font:500 11px -apple-system,system-ui,sans-serif;color:var(--t3);padding:2px 8px;border-radius:5px;cursor:pointer}
+.utog button.on{background:var(--s2);color:var(--t1)}
+
+.uchart .utick{fill:var(--t3)}
+.uchart .ulabel{font-weight:500} .uchart .ugl{fill:var(--green);fill-opacity:.75} .uchart .ugi{fill:var(--green)} .uchart .uga{fill:var(--amber)}
+.ugold{fill:var(--green);fill-opacity:.16}
+.ugoldedge{stroke:var(--green);stroke-opacity:.35}
+.uideal{stroke:var(--green);stroke-width:1.5;stroke-dasharray:4 3}
+.uavg{stroke:var(--amber);stroke-opacity:.85;stroke-width:1.2}
+.useries{fill:none;stroke:var(--t1);stroke-opacity:.85;stroke-width:1.3}
+.udot{fill:var(--t1)}
+.uline{fill:none;stroke:var(--t1);stroke-width:1.5} .uline.dashed{stroke-dasharray:4 3;stroke-opacity:.55}
+.ureset{stroke:var(--t3);stroke-opacity:.4}
+.uhatch-extra{fill:var(--amber);fill-opacity:.5} .uhatch-dry{fill:var(--orange);fill-opacity:.65}
+.ucredit{fill:var(--station)}
+.ukey{flex:none;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--t3);margin-top:5px}
+.ukey .k{display:inline-block;width:14px;height:2px;margin-right:5px;vertical-align:3px;background:var(--t1)}
+.ukey .k.dash{background:repeating-linear-gradient(90deg,var(--t1) 0 4px,transparent 4px 7px);opacity:.6}
+.ukey .k.hx{height:8px;vertical-align:-1px;background:repeating-linear-gradient(45deg,var(--amber) 0 2px,transparent 2px 6px)}
+.ukey .k.hd{height:8px;vertical-align:-1px;background:repeating-linear-gradient(45deg,var(--orange) 0 2px,transparent 2px 6px)}
+.ukey .k.cr{width:7px;height:7px;vertical-align:0;background:var(--station);transform:rotate(45deg)}
+
+.uaccs{display:flex;flex-direction:column;gap:5px}
+.uacc{display:grid;grid-template-columns:76px 1fr 44px 168px 64px;align-items:center;gap:10px;font-size:12.5px}
+.uacc.out{opacity:.55}
+.uan{color:var(--t1);white-space:nowrap} .uan .udollar{width:14px;height:14px;line-height:14px;font-size:10px}
+.uap{text-align:right;color:var(--t1)} .uar{color:var(--t3);white-space:nowrap} .uac{color:var(--station);text-align:right;white-space:nowrap}
+.ubar{display:block;height:5px;background:var(--line-strong);border-radius:3px;overflow:hidden}
+.ubar i{display:block;height:100%;background:var(--t2);border-radius:3px} .ubar i.full{background:var(--orange)}
+.ucl-acc{margin-top:7px;font-size:12.5px}
+
+@media(max-width:700px){
+  .usage{position:relative;right:auto;bottom:auto;margin:10px 12px 16px}
+  .utoast{min-width:0;width:100%;flex-wrap:wrap;row-gap:6px;padding:10px 14px;white-space:normal}
+  .usep{display:none} .uitem{width:100%}
+  .ubig{font-size:20px}
+
+  .utop{height:44px;padding:0 12px;gap:8px} .utitle{font-size:15px} .utop .uhint{display:none} .utop .uupd{font-size:11px}
+  .uclose{padding:4px 8px;font-size:12px} .uclose kbd{display:none}
+  .uwrap{display:flex;flex-direction:column;gap:6px;padding:6px 10px}
+  .ucol{flex:1 1 0;gap:5px}
+  .uch{height:18px;gap:6px} .uch .uname{font-size:14px} .uch .umut,.ust{font-size:11px}
+  .ucard{padding:5px 9px;border-radius:9px}
+  .unums{grid-template-columns:repeat(4,1fr) 1.2fr;gap:4px;padding:6px 8px}
+  .unl{font-size:10px} .unv{font-size:17px} .unv.unot{font-size:11px;line-height:1.9}
+  .uid{padding:3px 6px;margin:-2px 0;border-radius:7px} .uid .unv{font-size:19px}
+  .umid{height:auto;gap:1px}
+  .uxrow{font-size:11px} .uxrow b{font-size:12px} .uxbar{height:4px;margin:2px 0}
+  .uwide{display:none} .unarrow{display:inline} .ucl{font-size:11px;margin-top:1px}
+  .uchd{min-height:0;margin-bottom:2px} .upage h4{font-size:9.5px}
+  .utog button{font-size:10px;padding:1px 6px}
+  .ubox{min-height:30px}
+  .ukey{gap:8px;font-size:10px;margin-top:2px}
+  .uaccd,.ucl-acc{display:none}
+  .uaccs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+  .uacc{grid-template-columns:1fr auto;grid-template-areas:"n p" "b b";gap:2px 4px;font-size:10px}
+  .uan{grid-area:n;overflow:hidden;text-overflow:ellipsis} .uap{grid-area:p} .uacc .ubar{grid-area:b;height:4px} .uar,.uac{display:none}
+}
+.usize{font-size:12px;margin:10px 0 0}

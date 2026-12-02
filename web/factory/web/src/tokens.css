@@ -1,0 +1,32 @@
+/*
+ * Every colour the board paints (B2). Each value is a B2 hex or rgba() of one; styles.css only uses these variables.
+ * styles.test.ts fails on any other colour here, any colour literal in styles.css, or a non-B2 hex elsewhere in web/src.
+ */
+:root{
+  /* B2 */
+  --bg:#121316;--s1:#1a1b1f;--s2:#222328;
+  --t1:#ececee;--t2:#a1a1a8;--t3:#6f7078;
+  --amber:#e8b55c;--orange:#f08a3c;--green:#4cc38a;--station:#3fb6a0;
+
+  /* Surfaces: a pane sits between page and card; hovers and inputs tint whatever is under them. */
+  --pane:rgba(26,27,31,0.5);
+  --input:rgba(18,19,22,0.7);
+  --hover:rgba(236,236,238,0.04);
+  --hover-strong:rgba(236,236,238,0.1);
+  --pill:rgba(236,236,238,0.03);
+  /* Dims the board behind a drawer (Lanes tab "Message lead") */
+  --scrim:rgba(18,19,22,0.6);
+
+  /* Lines */
+  --line:rgba(236,236,238,0.08);
+  --line-strong:rgba(236,236,238,0.16);
+  --line-bold:rgba(236,236,238,0.28);
+
+  /* Status tints for pill borders and fills */
+  --amber-line:rgba(232,181,92,0.35);--amber-fill:rgba(232,181,92,0.12);
+  --station-line:rgba(63,182,160,0.35);
+  --green-line:rgba(76,195,138,0.35);
+
+  /* Failure: B2 has no red, so failure is orange and its shape (⊘, the left bar) tells it apart. */
+  --fail:var(--orange);--fail-line:rgba(240,138,60,0.35);
+}

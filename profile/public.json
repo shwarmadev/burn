@@ -1,0 +1,10 @@
+{
+  "infoPlist": "../App/Info.plist",
+  "bundleIdentifier": "dev.burn.app",
+  "controlIdentifier": "dev.burn.control",
+  "loggerSubsystem": "dev.burn",
+  "remoteHost": "burn-box",
+  "zone": "UTC",
+  "zoneLabel": "UTC",
+  "budgetAud": 0
+}

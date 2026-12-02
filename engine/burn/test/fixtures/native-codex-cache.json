@@ -1,0 +1,15 @@
+{
+  "accounts": {
+    "00000000-0000-4000-8000-00000000c0de": {
+      "updatedAt": 814990000,
+      "usage": {
+        "availableResetCredits": 1,
+        "fiveHour": { "resetsAt": 815000000, "utilization": 42.5 },
+        "resetCreditExpiries": [815500000],
+        "shortWindow": { "resetsAt": 815000000, "utilization": 42.5 },
+        "weekly": { "resetsAt": 815400000, "utilization": 17 }
+      }
+    }
+  },
+  "schema_version": 1
+}

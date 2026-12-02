@@ -1,0 +1,4 @@
+/* Burn's only additions to Factory's styles. The drop-down holds just the Chip's toast: in place, not fixed to the
+   corner of a board, and the body shrinks to it so the app can size the drop-down to fit. */
+.burn-compact,.burn-compact body{height:auto;width:max-content;overflow:hidden}
+.burn-compact .usage{position:static;margin:12px}

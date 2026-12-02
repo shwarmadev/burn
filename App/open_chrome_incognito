@@ -1,0 +1,3 @@
+#!/bin/zsh
+
+exec /usr/bin/open -na "Google Chrome" --args --incognito --new-window "$1"
