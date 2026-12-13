@@ -114,13 +114,22 @@ struct ClaudeBlockNoteWatcherTests {
         let path = try scratch().appending(path: "notes.jsonl")
         try Data("one\n".utf8).write(to: path)
         let probe = ReactionProbe(handledFrom: 3)
-        let watcher = watcher(path: path, probe: probe)
+        let ticks = TickCounter()
+        // Waits on ticks, not wall-clock time: in a loaded parallel run the watcher's loop
+        // can go seconds without being scheduled, so a fixed sleep proves nothing.
+        let watcher = ClaudeBlockNoteWatcher(path: path, interval: .milliseconds(20), sleep: { interval in
+            await ticks.finish()
+            try await Task.sleep(for: interval)
+        }) {
+            await probe.react()
+        }
         await watcher.start()
         defer { Task { await watcher.stop() } }
 
         // Two refusals must be retried without the file changing again.
         try await probe.wait(for: 3)
-        try await Task.sleep(for: .milliseconds(200))
+        // Once handled it must go quiet: each further tick is another chance to fire again.
+        try await ticks.wait(for: await ticks.count + 5)
 
         #expect(await probe.count == 3)
     }
@@ -170,11 +179,34 @@ private actor ReactionProbe {
         return count >= handledFrom
     }
 
-    func wait(for target: Int, timeout: Duration = .seconds(5)) async throws {
+    /// The deadline only stops a stalled watcher hanging the run. It sits far above any
+    /// real tick because a loaded parallel run can starve the loop for seconds.
+    func wait(for target: Int, timeout: Duration = .seconds(60)) async throws {
         let deadline = ContinuousClock.now.advanced(by: timeout)
         while count < target {
             guard ContinuousClock.now < deadline else {
                 Issue.record("watcher reached \(count) reactions, expected \(target)")
+                return
+            }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+}
+
+/// Counts finished watcher ticks through the watcher's injected sleep, so a test can wait
+/// for the watcher to make progress instead of for time to pass.
+private actor TickCounter {
+    private(set) var count = 0
+
+    func finish() {
+        count += 1
+    }
+
+    func wait(for target: Int, timeout: Duration = .seconds(60)) async throws {
+        let deadline = ContinuousClock.now.advanced(by: timeout)
+        while count < target {
+            guard ContinuousClock.now < deadline else {
+                Issue.record("watcher finished \(count) ticks, expected \(target)")
                 return
             }
             try await Task.sleep(for: .milliseconds(10))

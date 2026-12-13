@@ -21,28 +21,38 @@ public actor ClaudeBlockNoteWatcher {
 
     private let path: URL
     private let interval: Duration
+    /// Waits between ticks. Tests pass one that also counts ticks, so they can wait on
+    /// ticks instead of wall-clock time.
+    private let sleep: @Sendable (Duration) async throws -> Void
     private let react: @Sendable () async -> Bool
     private var task: Task<Void, Never>?
     private var signature: Signature??
     /// Set when the app was too busy to handle a change; the next tick tries again.
     private var pendingReaction = false
 
-    public init(path: URL, interval: Duration = .seconds(5), react: @escaping @Sendable () async -> Bool) {
+    public init(
+        path: URL,
+        interval: Duration = .seconds(5),
+        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+        react: @escaping @Sendable () async -> Bool
+    ) {
         self.path = path
         self.interval = interval
+        self.sleep = sleep
         self.react = react
     }
 
     public func start() {
         guard task == nil else { return }
         let interval = interval
+        let sleep = sleep
         task = Task { [weak self] in
             while !Task.isCancelled {
                 // The owner is gone; nothing left to poll for.
                 guard let self else { return }
                 await self.tick()
                 do {
-                    try await Task.sleep(for: interval)
+                    try await sleep(interval)
                 } catch {
                     return
                 }
